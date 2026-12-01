@@ -60,8 +60,11 @@ function PhoneRoute() {
         }), "iPhone & Haier TV"]
       }), _jsx("h1", {
         children: "Mirror your iPhone."
-      }), _jsx("p", {
-        children: "Use AirPlay to show your whole phone on the TV. HaiCast\u2019s built-in wireless display mode accepts compatible Android and Windows devices."
+      }), _jsxs("p", {
+        children: ["Safari cannot select the HaiCast receiver directly. To keep the TV on HaiCast, ", _jsx("a", {
+          href: "#haicast/windows",
+          children: "connect through a Windows laptop"
+        }), ". For whole-phone mirroring without a laptop, use AirPlay if your TV supports it."]
       })]
     }), _jsxs("section", {
       className: "hc-card",
@@ -119,6 +122,32 @@ function PhoneRoute() {
           rel: "noreferrer",
           children: "Apple\u2019s AirPlay instructions"
         })
+      })]
+    }), _jsxs("section", {
+      className: "hc-card",
+      "aria-labelledby": "hc-browser",
+      children: [_jsxs("div", {
+        className: "hc-heading",
+        children: [_jsx(Tv, {
+          "aria-hidden": "true"
+        }), _jsx("h2", {
+          id: "hc-browser",
+          children: "Connect Safari to a TV browser"
+        })]
+      }), _jsxs("p", {
+        children: ["On the same home Wi-Fi, leave HaiCast and open this site in a WebRTC-capable TV browser. Choose ", _jsx("a", {
+          href: "#tv",
+          children: "Open TV receiver"
+        }), " on the TV, then ", _jsx("strong", {
+          children: "Show pairing code"
+        }), "."]
+      }), _jsxs("p", {
+        children: ["On your iPhone, scan the TV\u2019s QR code or ", _jsx("a", {
+          href: "#join",
+          children: "enter the code in Safari"
+        }), ". Tap ", _jsx("strong", {
+          children: "Share screen"
+        }), " if Safari offers the system picker. You can also choose a photo or video to send."]
       })]
     }), _jsxs("section", {
       className: "hc-alternate",
