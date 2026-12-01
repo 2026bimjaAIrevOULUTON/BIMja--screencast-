@@ -2,7 +2,9 @@ import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Cast, Check, Copy, Laptop, Monitor, Smartphone, Tv } from 'lucide-react';
 import './haicast.css';
 
-const airScreenStore = 'https://play.google.com/store/apps/details?id=com.ionitech.airscreen';
+const connectorApk = './downloads/BIMja-TV-Connector.apk';
+const receiverStore = 'https://play.google.com/store/apps/details?id=io.github.jqssun.airplay';
+const receiverFdroid = 'https://f-droid.org/packages/io.github.jqssun.airplay/';
 
 function LaptopLink() {
     const address = new URL(window.location.href);
@@ -41,19 +43,26 @@ function PhoneRoute() {
             <h1>Mirror your iPhone.</h1>
             <p>Safari cannot select the HaiCast receiver directly. To keep the TV on HaiCast, <a href="#haicast/windows">connect through a Windows laptop</a>. For whole-phone mirroring without a laptop, use AirPlay if your TV supports it.</p>
         </div>
+        <section className="hc-card" aria-labelledby="hc-connector">
+            <div className="hc-heading"><Tv aria-hidden="true"/><h2 id="hc-connector">Set up your Haier Android TV</h2></div>
+            <p>Install this small setup app on the TV. You can download it on a computer and copy the APK to the TV by USB.</p>
+            <a href={connectorApk} download="BIMja-TV-Connector.apk" className="btn primary">Download BIMja TV Connector (APK)<ArrowRight size={17} aria-hidden="true"/></a>
+            <ol className="hc-steps">
+                <li><b>Open BIMja TV Connector.</b> Select <strong>Get AirPlay Server on Google Play</strong> to install <a href={receiverStore} target="_blank" rel="noreferrer">AirPlay Receiver &amp; Server by jqssun</a>. This separate open-source app handles mirroring. If the TV store doesn’t offer it, the <a href={receiverFdroid} target="_blank" rel="noreferrer">F-Droid receiver APK</a> is about 26 MiB.</li>
+                <li><b>Open the receiver.</b> In the connector select <strong>Open AirPlay Server</strong>. Leave the receiver running and note the name it displays.</li>
+                <li><b>Mirror your iPhone.</b> Join the same Wi-Fi as the TV. In <strong>Control Centre → Screen Mirroring</strong>, choose the receiver name and enter the TV passcode if prompted.</li>
+            </ol>
+            <details className="hc-details"><summary>Check the TV connection</summary>
+                <p>Open <strong>TV diagnostics</strong> in BIMja TV Connector to check the TV’s active network. Developer settings are optional.</p>
+            </details>
+        </section>
         <section className="hc-card" aria-labelledby="hc-airplay">
-            <div className="hc-heading"><Cast aria-hidden="true"/><h2 id="hc-airplay">Use AirPlay on your TV</h2></div>
+            <div className="hc-heading"><Cast aria-hidden="true"/><h2 id="hc-airplay">If your TV already has Apple AirPlay</h2></div>
             <ol className="hc-steps">
                 <li><b>Prepare the TV.</b> Connect both devices to the same Wi-Fi. Leave HaiCast and look for <strong>Apple AirPlay</strong> in the TV settings. Turn it on if available.</li>
                 <li><b>Open Screen Mirroring.</b> On your iPhone, swipe down from the top-right corner for Control Centre. On an iPhone with a Home button, swipe up from the bottom. Tap the two overlapping rectangles.</li>
                 <li><b>Choose your TV.</b> Tap the name of the AirPlay receiver and enter any passcode shown on the TV. To finish, open Screen Mirroring again and tap <strong>Stop Mirroring</strong>.</li>
             </ol>
-            <details className="hc-details">
-                <summary>My TV has no AirPlay setting</summary>
-                <p>On the Haier Android or Google TV, open its Play Store and search for <strong>AirScreen</strong>. If offered for your model, install it on the TV, open it and start the receiver with AirPlay enabled.</p>
-                <p>Leave AirScreen open. In the iPhone’s <strong>Screen Mirroring</strong> list, select the receiver name displayed by AirScreen. Availability varies by TV model.</p>
-                <a href={airScreenStore} target="_blank" rel="noreferrer">AirScreen on Google Play</a>
-            </details>
             <p className="hc-source"><a href="https://support.apple.com/en-in/102661" target="_blank" rel="noreferrer">Apple’s AirPlay instructions</a></p>
         </section>
         <section className="hc-card" aria-labelledby="hc-browser">

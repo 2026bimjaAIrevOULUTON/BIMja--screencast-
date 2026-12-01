@@ -66,7 +66,8 @@ function Guide({ tab, setTab }: { tab: GuideTab; setTab: (value: GuideTab) => vo
                 : <>Select <b>Share screen</b> and pick a tab, window or entire display. To include sound, enable audio in the picker when offered.</>}</li>
         </ol>
         {tab === 'iPhone' && <div className="guide-note"><h3>Using HaiCast on a Haier TV?</h3>
-            <p><a href="#haicast">Open the iPhone &amp; HaiCast setup page</a> for AirPlay or a Windows bridge.</p><p>Enable AirPlay in your TV settings if available. For an Android TV model without AirPlay, look for <a href="https://play.google.com/store/apps/details?id=com.ionitech.airscreen" target="_blank" rel="noreferrer">AirScreen</a> in the TV’s Play Store and start its receiver.</p>
+            <p><a href="#haicast">Open the BIMja TV Connector guide</a> to set up AirPlay on your Haier Android TV or mirror through a Windows laptop.</p>
+            <p>If your TV already supports Apple AirPlay, enable it in settings. For other compatible Android TVs, the connector can install <a href="https://play.google.com/store/apps/details?id=io.github.jqssun.airplay" target="_blank" rel="noreferrer">AirPlay Receiver &amp; Server by jqssun</a>.</p>
             <p>On your iPhone, swipe down from the top-right, tap <b>Screen Mirroring</b>, select the TV or receiver name and enter the TV PIN if prompted.</p></div>}
         {tab !== 'iPhone' && <div className="guide-note"><h3>If pairing stalls</h3><p>Keep the receiver open. Guest Wi-Fi, a VPN or network isolation can block a direct connection. Try the main Wi-Fi and generate a fresh code.</p></div>}
     </>;

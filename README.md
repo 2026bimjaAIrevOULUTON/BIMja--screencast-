@@ -6,7 +6,11 @@ Share a live screen, photo or short video with a receiver browser on the same ho
 
 ## iPhone and Haier TV
 
-For whole-phone mirroring, turn on AirPlay in the TV settings if your model offers it. On a compatible Android TV, you can also install and open AirScreen from the TV's Play Store. Connect the TV and iPhone to the same Wi-Fi. On the iPhone, open **Control Centre → Screen Mirroring** and select the receiver name the TV shows.
+[Download BIMja TV Connector for Android TV](https://2026bimjaairevouluton.github.io/BIMja--screencast-/downloads/BIMja-TV-Connector.apk) · [TV installation, diagnostics and build instructions](tv-connector/README.md)
+
+For whole-phone mirroring, use built-in Apple AirPlay if your TV offers it. Otherwise, install BIMja TV Connector on the TV, open it, and choose **Get AirPlay Server on Google Play**. Install **AirPlay Receiver & Server by jqssun**, then choose **Open AirPlay Server** in the connector. On your iPhone, connect to the same home Wi-Fi and choose the name displayed by the receiver in **Control Centre → Screen Mirroring**. You can now open Safari or another app.
+
+The connector download is 29,244 bytes. The open-source receiver is a separate installation. Its F-Droid build is about 26 MiB. The connector also opens local TV diagnostics and the BIMja browser receiver.
 
 To keep the TV in HaiCast, use a Miracast-capable Windows laptop as a bridge.
 
