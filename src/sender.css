@@ -1,0 +1,175 @@
+.sender-shell {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: clamp(18px, 4vw, 48px) 16px 56px;
+    color: #f5ede1;
+}
+.sender-back, .sender-textbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: #e5d7cf;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.sender-back {
+    margin-bottom: clamp(8px, 2vw, 22px);
+}
+.sender-panel {
+    padding: clamp(22px, 5vw, 44px);
+    border: 1px solid #473941;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2b232b, #1c1920 64%);
+    box-shadow: 0 22px 60px #0e0b111f;
+}
+.sender-symbol {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    margin-bottom: 23px;
+    background: #3b2829;
+    color: #ff956f;
+    border: 1px solid #69423a;
+    border-radius: 14px;
+}
+.sender-symbol.paired {
+    color: #cfe7ac;
+    background: #2a332a;
+    border-color: #445141;
+}
+.sender-panel h1 {
+    margin: 0;
+    color: #f5ede1;
+    letter-spacing: -.055em;
+    font-size: clamp(2.35rem, 6.8vw, 3.5rem);
+    line-height: 1.04;
+    overflow-wrap: break-word;
+}
+.sender-intro, .sender-status, .sender-note p {
+    margin: 14px 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccbec5;
+}
+.sender-intro strong { color: #eee3dc; font-weight: 570; }
+.sender-panel form {
+    margin-top: 27px;
+}
+.sender-panel label {
+    display: block;
+    margin-bottom: 8px;
+    color: #f5ede1;
+    font-weight: 600;
+}
+.sender-code {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #675360;
+    border-radius: 11px;
+    background: #141217;
+    color: #fbf3e8;
+    font: 550 clamp(1.22rem, 4vw, 1.6rem)/1.25 ui-monospace, monospace;
+    letter-spacing: .13em;
+}
+.sender-code::placeholder { color: #978691; }
+.sender-code[aria-invalid="true"] { border-color: #ffab92; }
+.sender-connect.btn {
+    width: 100%;
+    margin-top: 14px;
+    min-height: 48px;
+    justify-content: center;
+}
+.sender-foot { margin-top: 16px; }
+.sender-textbtn { color: #ffab88; font-weight: 550; }
+.sender-error, .sender-status {
+    margin: 16px 0 0;
+    overflow-wrap: anywhere;
+    font-size: .95rem;
+}
+.sender-error {
+    border-left: 2px solid #ff9b82;
+    padding: 4px 0 4px 12px;
+    color: #ffbca8;
+    line-height: 1.5;
+}
+.sender-paired {
+    display: inline-flex;
+    align-items: center;
+    margin: 12px 0 0;
+    gap: 9px;
+    color: #d3e3bb;
+    font-size: .89rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .03em;
+}
+.sender-paired span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c7ec9c;
+}
+.sender-actions {
+    display: grid;
+    margin-top: 26px;
+    gap: 11px;
+}
+.sender-action, .sender-current, .sender-note {
+    border: 1px solid #4a3e48;
+    border-radius: 15px;
+    background: #242028;
+    padding: 16px;
+}
+.sender-action {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 14px;
+    color: #ffab88;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+.sender-action:hover { background: #30262d; border-color: #89614f; }
+.sender-action span, .sender-action strong, .sender-action small { display: block; }
+.sender-action strong, .sender-current-title strong, .sender-note strong { color: #f5ede1; }
+.sender-action small {
+    margin-top: 4px;
+    color: #cbbbc4;
+    font-size: .84rem;
+    line-height: 1.45;
+}
+.sender-file { display: none; }
+.sender-current { margin-top: 24px; }
+.sender-current-title, .sender-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffad8d;
+}
+.sender-current .btn { margin-top: 16px; }
+.sender-progress { margin-top: 10px; font-size: .84rem; }
+.sender-progress progress { width: 100%; height: 8px; accent-color: #ff8259; }
+.sender-filename { margin: 10px 0 0; overflow-wrap: anywhere; color: #d7c8cf; }
+.sender-note p { font-size: .9rem; margin-top: 5px; }
+.sender-shell :focus-visible { outline: 3px solid #ffad8b; outline-offset: 3px; }
+.sender-spin { animation: sender-rotate 1.4s linear infinite; }
+@keyframes sender-rotate { to { transform: rotate(1turn); } }
+@media (max-width: 400px) {
+    .sender-shell { padding-inline: 10px; }
+    .sender-panel { padding: 22px 17px; }
+    .sender-action { padding: 14px 11px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sender-spin { animation: none; }
+    .sender-action { transition: none; }
+}

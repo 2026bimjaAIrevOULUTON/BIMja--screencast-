@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "BIMja Screen Cast",
+  "short_name": "BIMja Cast",
+  "description": "Share your screen with a nearby TV.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#18151c",
+  "background_color": "#18151c",
+  "icons": [
+    { "src": "./roomcast-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./roomcast-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

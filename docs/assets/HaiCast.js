@@ -1,0 +1,285 @@
+import { useRef, useState } from './react-runtime.js';
+import { ArrowLeft, ArrowRight, Cast, Check, Copy, Laptop, Monitor, Smartphone, Tv } from './icons.js';
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "./react-runtime.js";
+const airScreenStore = 'https://play.google.com/store/apps/details?id=com.ionitech.airscreen';
+function LaptopLink() {
+  const address = new URL(window.location.href);
+  address.search = '';
+  address.hash = 'haicast/windows';
+  const input = useRef(null);
+  const [result, setResult] = useState('idle');
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address.href);
+      setResult('copied');
+    } catch {
+      var _input$current, _input$current2;
+      setResult('manual');
+      (_input$current = input.current) === null || _input$current === void 0 || _input$current.focus();
+      (_input$current2 = input.current) === null || _input$current2 === void 0 || _input$current2.select();
+    }
+  }
+  return _jsxs("div", {
+    className: "hc-transfer",
+    children: [_jsx("label", {
+      htmlFor: "laptop-link",
+      children: "Open this link on your Windows laptop"
+    }), _jsxs("div", {
+      className: "hc-copy",
+      children: [_jsx("input", {
+        id: "laptop-link",
+        value: address.href,
+        ref: input,
+        readOnly: true,
+        onFocus: e => e.currentTarget.select()
+      }), _jsxs("button", {
+        type: "button",
+        className: "btn secondary",
+        onClick: copy,
+        children: [result === 'copied' ? _jsx(Check, {
+          size: 17
+        }) : _jsx(Copy, {
+          size: 17
+        }), result === 'copied' ? 'Copied' : 'Copy link']
+      })]
+    }), _jsx("span", {
+      className: "hc-message",
+      "aria-live": "polite",
+      children: result === 'manual' ? 'Select Copy from the text menu.' : result === 'copied' ? 'Laptop link copied.' : ''
+    })]
+  });
+}
+function PhoneRoute() {
+  return _jsxs(_Fragment, {
+    children: [_jsxs("div", {
+      className: "hc-intro",
+      children: [_jsxs("span", {
+        className: "hc-mode",
+        children: [_jsx(Smartphone, {
+          size: 17
+        }), "iPhone & Haier TV"]
+      }), _jsx("h1", {
+        children: "Mirror your iPhone."
+      }), _jsx("p", {
+        children: "Use AirPlay to show your whole phone on the TV. HaiCast\u2019s built-in wireless display mode accepts compatible Android and Windows devices."
+      })]
+    }), _jsxs("section", {
+      className: "hc-card",
+      "aria-labelledby": "hc-airplay",
+      children: [_jsxs("div", {
+        className: "hc-heading",
+        children: [_jsx(Cast, {
+          "aria-hidden": "true"
+        }), _jsx("h2", {
+          id: "hc-airplay",
+          children: "Use AirPlay on your TV"
+        })]
+      }), _jsxs("ol", {
+        className: "hc-steps",
+        children: [_jsxs("li", {
+          children: [_jsx("b", {
+            children: "Prepare the TV."
+          }), " Connect both devices to the same Wi-Fi. Leave HaiCast and look for ", _jsx("strong", {
+            children: "Apple AirPlay"
+          }), " in the TV settings. Turn it on if available."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Open Screen Mirroring."
+          }), " On your iPhone, swipe down from the top-right corner for Control Centre. On an iPhone with a Home button, swipe up from the bottom. Tap the two overlapping rectangles."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Choose your TV."
+          }), " Tap the name of the AirPlay receiver and enter any passcode shown on the TV. To finish, open Screen Mirroring again and tap ", _jsx("strong", {
+            children: "Stop Mirroring"
+          }), "."]
+        })]
+      }), _jsxs("details", {
+        className: "hc-details",
+        children: [_jsx("summary", {
+          children: "My TV has no AirPlay setting"
+        }), _jsxs("p", {
+          children: ["On the Haier Android or Google TV, open its Play Store and search for ", _jsx("strong", {
+            children: "AirScreen"
+          }), ". If offered for your model, install it on the TV, open it and start the receiver with AirPlay enabled."]
+        }), _jsxs("p", {
+          children: ["Leave AirScreen open. In the iPhone\u2019s ", _jsx("strong", {
+            children: "Screen Mirroring"
+          }), " list, select the receiver name displayed by AirScreen. Availability varies by TV model."]
+        }), _jsx("a", {
+          href: airScreenStore,
+          target: "_blank",
+          rel: "noreferrer",
+          children: "AirScreen on Google Play"
+        })]
+      }), _jsx("p", {
+        className: "hc-source",
+        children: _jsx("a", {
+          href: "https://support.apple.com/en-in/102661",
+          target: "_blank",
+          rel: "noreferrer",
+          children: "Apple\u2019s AirPlay instructions"
+        })
+      })]
+    }), _jsxs("section", {
+      className: "hc-alternate",
+      "aria-labelledby": "hc-pc",
+      children: [_jsx(Laptop, {
+        "aria-hidden": "true"
+      }), _jsxs("div", {
+        children: [_jsx("h2", {
+          id: "hc-pc",
+          children: "Keep using HaiCast with Windows"
+        }), _jsx("p", {
+          children: "A compatible Windows laptop can receive the iPhone\u2019s screen and project it to HaiCast."
+        }), _jsxs("a", {
+          href: "#haicast/windows",
+          className: "btn secondary",
+          children: ["Set up Windows bridge", _jsx(ArrowRight, {
+            size: 17
+          })]
+        })]
+      })]
+    })]
+  });
+}
+function WindowsRoute() {
+  return _jsxs(_Fragment, {
+    children: [_jsxs("div", {
+      className: "hc-intro",
+      children: [_jsxs("span", {
+        className: "hc-mode",
+        children: [_jsx(Laptop, {
+          size: 17
+        }), "Windows bridge"]
+      }), _jsx("h1", {
+        children: "Connect through HaiCast."
+      }), _jsx("p", {
+        children: "Your laptop receives the iPhone stream in a browser. Windows then projects that laptop display to your TV."
+      })]
+    }), _jsx(LaptopLink, {}), _jsxs("section", {
+      className: "hc-card",
+      "aria-labelledby": "hc-project",
+      children: [_jsxs("div", {
+        className: "hc-heading",
+        children: [_jsx(Monitor, {
+          "aria-hidden": "true"
+        }), _jsx("h2", {
+          id: "hc-project",
+          children: "On the TV and Windows laptop"
+        })]
+      }), _jsxs("ol", {
+        className: "hc-steps",
+        children: [_jsxs("li", {
+          children: [_jsx("b", {
+            children: "Open HaiCast on the TV."
+          }), " Leave its device name on screen. Turn on the laptop\u2019s Wi-Fi and connect the laptop and iPhone to the same home Wi-Fi."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Project the laptop."
+          }), " Press ", _jsx("kbd", {
+            children: "Win"
+          }), " + ", _jsx("kbd", {
+            children: "K"
+          }), " on a Miracast-capable Windows 10 or 11 laptop. Choose the name on the HaiCast screen and accept the TV prompt if shown. Press ", _jsx("kbd", {
+            children: "Win"
+          }), " + ", _jsx("kbd", {
+            children: "P"
+          }), " and select ", _jsx("strong", {
+            children: "Duplicate"
+          }), "."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Open a receiver on this laptop."
+          }), " In Edge or Chrome, open the laptop receiver below and select ", _jsx("strong", {
+            children: "Show pairing code"
+          }), ". The TV should now show the same QR code as the laptop."]
+        })]
+      }), _jsxs("a", {
+        href: "#tv/windows",
+        className: "btn primary",
+        children: [_jsx(Laptop, {
+          size: 18
+        }), "Open laptop receiver", _jsx(ArrowRight, {
+          size: 17
+        })]
+      })]
+    }), _jsxs("section", {
+      className: "hc-card",
+      "aria-labelledby": "hc-phone-share",
+      children: [_jsxs("div", {
+        className: "hc-heading",
+        children: [_jsx(Smartphone, {
+          "aria-hidden": "true"
+        }), _jsx("h2", {
+          id: "hc-phone-share",
+          children: "On your iPhone"
+        })]
+      }), _jsxs("p", {
+        children: ["Scan the QR code with Camera and open the link in Safari. Tap ", _jsx("strong", {
+          children: "Connect to TV"
+        }), " if prompted, then ", _jsx("strong", {
+          children: "Share screen"
+        }), " and approve the system picker. Select a photo or video instead if the browser has no screen picker."]
+      }), _jsx("p", {
+        children: "For manual pairing, open the sender and enter the eight-character code shown on the laptop."
+      }), _jsxs("a", {
+        href: "#join",
+        className: "btn secondary",
+        children: ["Enter laptop code", _jsx(ArrowRight, {
+          size: 17
+        })]
+      })]
+    }), _jsxs("details", {
+      className: "hc-details",
+      children: [_jsx("summary", {
+        children: "My laptop cannot find the TV"
+      }), _jsx("p", {
+        children: "Keep HaiCast open, disconnect any other sender and turn Wi-Fi on in Windows. If Windows reports that wireless display is unsupported, connect the laptop by HDMI, select that TV input and continue with the laptop receiver."
+      }), _jsx("a", {
+        href: "https://support.microsoft.com/en-us/windows/hardware/display-graphics/screen-mirroring-and-projecting-to-your-pc-or-wireless-display",
+        target: "_blank",
+        rel: "noreferrer",
+        children: "Microsoft\u2019s wireless display instructions"
+      })]
+    })]
+  });
+}
+export default function HaiCast({
+  windows
+}) {
+  return _jsxs("div", {
+    className: "hc-shell",
+    children: [_jsxs("header", {
+      className: "hc-nav",
+      children: [_jsxs("a", {
+        className: "wordmark",
+        href: "#",
+        children: [_jsx(Cast, {
+          "aria-hidden": "true",
+          size: 24
+        }), "BIMja Screen Cast"]
+      }), _jsxs("a", {
+        className: "hc-back",
+        href: windows ? '#haicast' : '#',
+        children: [_jsx(ArrowLeft, {
+          size: 17
+        }), windows ? 'iPhone setup' : 'Home']
+      })]
+    }), _jsx("main", {
+      className: "hc-main",
+      children: windows ? _jsx(WindowsRoute, {}) : _jsx(PhoneRoute, {})
+    }), _jsxs("footer", {
+      className: "hc-footer",
+      children: [_jsx(Tv, {
+        "aria-hidden": "true",
+        size: 17
+      }), _jsx("a", {
+        href: "https://www.haier.com/in/service-support/self-service/20250509_264314.shtml",
+        target: "_blank",
+        rel: "noreferrer",
+        children: "Haier\u2019s HaiCast compatibility guide"
+      })]
+    })]
+  });
+}
+
