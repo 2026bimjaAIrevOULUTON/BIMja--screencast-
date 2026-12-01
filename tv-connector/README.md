@@ -2,7 +2,7 @@
 
 [Download the signed Android TV APK](https://2026bimjaairevouluton.github.io/BIMja--screencast-/downloads/BIMja-TV-Connector.apk) · [SHA-256 checksum](https://2026bimjaairevouluton.github.io/BIMja--screencast-/downloads/BIMja-TV-Connector.apk.sha256)
 
-Version 1.0.0 requires Android 6.0 or newer. The setup app appears in the TV launcher and works with a directional remote. The signed download is 29,244 bytes. The optional receiver is a separate app by jqssun. Its F-Droid build is approximately 26 MiB.
+Version 1.0.1 requires Android 6.0 or newer. The setup app appears in the TV launcher and works with a directional remote. The signed download is 29,244 bytes. The optional receiver is a separate app by jqssun. Its F-Droid build is approximately 26 MiB.
 
 ## Install on the TV
 
@@ -34,7 +34,7 @@ unset BIMJA_KEYSTORE_PASSWORD
 
 The default signing alias is `connector`. Set `BIMJA_KEY_ALIAS` to use another. The build checks APK signatures and ZIP alignment and enforces a limit of 49,000 bytes. Android updates for this package require the original signing key and a higher version code.
 
-The SHA-256 of the version 1.0.0 APK is `0213925ffb5d2cd0152f61b90a594c1d71429c5c603c0e992c17d394a41516a1`. The release signing certificate SHA-256 is `bbf531fb4c377cff95f5754e87d96c0acfa7b5d2a272f0628c7cf536dc313d9c`. Verify a downloaded copy with Android Build Tools and the published checksum.
+The SHA-256 of the version 1.0.1 APK is `fba30eeb62644c1899a71bb3d932747d38e9872706fc903b5195bfdc8af389ce`. The release signing certificate SHA-256 is `bbf531fb4c377cff95f5754e87d96c0acfa7b5d2a272f0628c7cf536dc313d9c`. Verify a downloaded copy with Android Build Tools and the published checksum.
 
 ```sh
 apksigner verify --verbose --print-certs BIMja-TV-Connector.apk
