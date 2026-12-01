@@ -1,7 +1,9 @@
 import { useRef, useState } from './react-runtime.js';
 import { ArrowLeft, ArrowRight, Cast, Check, Copy, Laptop, Monitor, Smartphone, Tv } from './icons.js';
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "./react-runtime.js";
-const airScreenStore = 'https://play.google.com/store/apps/details?id=com.ionitech.airscreen';
+const connectorApk = './downloads/BIMja-TV-Connector.apk';
+const receiverStore = 'https://play.google.com/store/apps/details?id=io.github.jqssun.airplay';
+const receiverFdroid = 'https://f-droid.org/packages/io.github.jqssun.airplay/';
 function LaptopLink() {
   const address = new URL(window.location.href);
   address.search = '';
@@ -68,6 +70,68 @@ function PhoneRoute() {
       })]
     }), _jsxs("section", {
       className: "hc-card",
+      "aria-labelledby": "hc-connector",
+      children: [_jsxs("div", {
+        className: "hc-heading",
+        children: [_jsx(Tv, {
+          "aria-hidden": "true"
+        }), _jsx("h2", {
+          id: "hc-connector",
+          children: "Set up your Haier Android TV"
+        })]
+      }), _jsx("p", {
+        children: "Install this small setup app on the TV. You can download it on a computer and copy the APK to the TV by USB."
+      }), _jsxs("a", {
+        href: connectorApk,
+        download: "BIMja-TV-Connector.apk",
+        className: "btn primary",
+        children: ["Download BIMja TV Connector (APK)", _jsx(ArrowRight, {
+          size: 17,
+          "aria-hidden": "true"
+        })]
+      }), _jsxs("ol", {
+        className: "hc-steps",
+        children: [_jsxs("li", {
+          children: [_jsx("b", {
+            children: "Open BIMja TV Connector."
+          }), " Select ", _jsx("strong", {
+            children: "Get AirPlay Server on Google Play"
+          }), " to install ", _jsx("a", {
+            href: receiverStore,
+            target: "_blank",
+            rel: "noreferrer",
+            children: "AirPlay Receiver & Server by jqssun"
+          }), ". This separate open-source app handles mirroring. If the TV store doesn\u2019t offer it, the ", _jsx("a", {
+            href: receiverFdroid,
+            target: "_blank",
+            rel: "noreferrer",
+            children: "F-Droid receiver APK"
+          }), " is about 26 MiB."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Open the receiver."
+          }), " In the connector select ", _jsx("strong", {
+            children: "Open AirPlay Server"
+          }), ". Leave the receiver running and note the name it displays."]
+        }), _jsxs("li", {
+          children: [_jsx("b", {
+            children: "Mirror your iPhone."
+          }), " Join the same Wi-Fi as the TV. In ", _jsx("strong", {
+            children: "Control Centre \u2192 Screen Mirroring"
+          }), ", choose the receiver name and enter the TV passcode if prompted."]
+        })]
+      }), _jsxs("details", {
+        className: "hc-details",
+        children: [_jsx("summary", {
+          children: "Check the TV connection"
+        }), _jsxs("p", {
+          children: ["Open ", _jsx("strong", {
+            children: "TV diagnostics"
+          }), " in BIMja TV Connector to check the TV\u2019s active network. Developer settings are optional."]
+        })]
+      })]
+    }), _jsxs("section", {
+      className: "hc-card",
       "aria-labelledby": "hc-airplay",
       children: [_jsxs("div", {
         className: "hc-heading",
@@ -75,7 +139,7 @@ function PhoneRoute() {
           "aria-hidden": "true"
         }), _jsx("h2", {
           id: "hc-airplay",
-          children: "Use AirPlay on your TV"
+          children: "If your TV already has Apple AirPlay"
         })]
       }), _jsxs("ol", {
         className: "hc-steps",
@@ -95,24 +159,6 @@ function PhoneRoute() {
           }), " Tap the name of the AirPlay receiver and enter any passcode shown on the TV. To finish, open Screen Mirroring again and tap ", _jsx("strong", {
             children: "Stop Mirroring"
           }), "."]
-        })]
-      }), _jsxs("details", {
-        className: "hc-details",
-        children: [_jsx("summary", {
-          children: "My TV has no AirPlay setting"
-        }), _jsxs("p", {
-          children: ["On the Haier Android or Google TV, open its Play Store and search for ", _jsx("strong", {
-            children: "AirScreen"
-          }), ". If offered for your model, install it on the TV, open it and start the receiver with AirPlay enabled."]
-        }), _jsxs("p", {
-          children: ["Leave AirScreen open. In the iPhone\u2019s ", _jsx("strong", {
-            children: "Screen Mirroring"
-          }), " list, select the receiver name displayed by AirScreen. Availability varies by TV model."]
-        }), _jsx("a", {
-          href: airScreenStore,
-          target: "_blank",
-          rel: "noreferrer",
-          children: "AirScreen on Google Play"
         })]
       }), _jsx("p", {
         className: "hc-source",

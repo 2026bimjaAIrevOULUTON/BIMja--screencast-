@@ -114,15 +114,15 @@ function Guide({
       }), _jsxs("p", {
         children: [_jsx("a", {
           href: "#haicast",
-          children: "Open the iPhone & HaiCast setup page"
-        }), " for AirPlay or a Windows bridge."]
+          children: "Open the BIMja TV Connector guide"
+        }), " to set up AirPlay on your Haier Android TV or mirror through a Windows laptop."]
       }), _jsxs("p", {
-        children: ["Enable AirPlay in your TV settings if available. For an Android TV model without AirPlay, look for ", _jsx("a", {
-          href: "https://play.google.com/store/apps/details?id=com.ionitech.airscreen",
+        children: ["If your TV already supports Apple AirPlay, enable it in settings. For other compatible Android TVs, the connector can install ", _jsx("a", {
+          href: "https://play.google.com/store/apps/details?id=io.github.jqssun.airplay",
           target: "_blank",
           rel: "noreferrer",
-          children: "AirScreen"
-        }), " in the TV\u2019s Play Store and start its receiver."]
+          children: "AirPlay Receiver & Server by jqssun"
+        }), "."]
       }), _jsxs("p", {
         children: ["On your iPhone, swipe down from the top-right, tap ", _jsx("b", {
           children: "Screen Mirroring"
