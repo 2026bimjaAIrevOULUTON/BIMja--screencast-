@@ -39,7 +39,7 @@ function PhoneRoute() {
         <div className="hc-intro">
             <span className="hc-mode"><Smartphone size={17}/>iPhone &amp; Haier TV</span>
             <h1>Mirror your iPhone.</h1>
-            <p>Use AirPlay to show your whole phone on the TV. HaiCast’s built-in wireless display mode accepts compatible Android and Windows devices.</p>
+            <p>Safari cannot select the HaiCast receiver directly. To keep the TV on HaiCast, <a href="#haicast/windows">connect through a Windows laptop</a>. For whole-phone mirroring without a laptop, use AirPlay if your TV supports it.</p>
         </div>
         <section className="hc-card" aria-labelledby="hc-airplay">
             <div className="hc-heading"><Cast aria-hidden="true"/><h2 id="hc-airplay">Use AirPlay on your TV</h2></div>
@@ -55,6 +55,11 @@ function PhoneRoute() {
                 <a href={airScreenStore} target="_blank" rel="noreferrer">AirScreen on Google Play</a>
             </details>
             <p className="hc-source"><a href="https://support.apple.com/en-in/102661" target="_blank" rel="noreferrer">Apple’s AirPlay instructions</a></p>
+        </section>
+        <section className="hc-card" aria-labelledby="hc-browser">
+            <div className="hc-heading"><Tv aria-hidden="true"/><h2 id="hc-browser">Connect Safari to a TV browser</h2></div>
+            <p>On the same home Wi-Fi, leave HaiCast and open this site in a WebRTC-capable TV browser. Choose <a href="#tv">Open TV receiver</a> on the TV, then <strong>Show pairing code</strong>.</p>
+            <p>On your iPhone, scan the TV’s QR code or <a href="#join">enter the code in Safari</a>. Tap <strong>Share screen</strong> if Safari offers the system picker. You can also choose a photo or video to send.</p>
         </section>
         <section className="hc-alternate" aria-labelledby="hc-pc">
             <Laptop aria-hidden="true"/>
